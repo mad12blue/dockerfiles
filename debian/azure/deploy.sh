@@ -322,7 +322,7 @@ update() {
   local new=${1:-} old
   old=$(kv_get TAG)
   if [ -n "$new" ] && [ "$new" != "$old" ]; then
-    curl -fsS -o /dev/null "https://hub.docker.com/v2/repositories/invoiceninja/invoiceninja-debian/tags/$new" \
+    curl -fsS "https://hub.docker.com/v2/repositories/invoiceninja/invoiceninja-debian/tags/$new" > /dev/null \
       || die "version $new does not exist on Docker Hub (invoiceninja/invoiceninja-debian)"
     kv_set TAG "$new"
   fi
